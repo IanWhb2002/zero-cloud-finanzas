@@ -195,6 +195,48 @@ h1 em{font-style:normal;color:var(--accent);position:relative;white-space:nowrap
 .insight-strip .ant svg{width:16px;height:16px;color:var(--accent)}
 .insight-strip .sep{width:1px;height:18px;background:var(--line-strong)}
 
+/* ============ RATE BAR ============ */
+.rate-bar{
+  display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;
+  margin-top:var(--space-4);padding:8px 10px 8px 14px;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+}
+.rate-main{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rate-main > svg{width:14px;height:14px;color:var(--accent)}
+.rate-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.rate-value{font-size:var(--text-sm);font-weight:700;color:var(--ink)}
+.rate-unit{font-size:10.5px;color:var(--muted)}
+.rate-badge{
+  font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:2px 7px;border-radius:99px;background:var(--accent-soft);color:var(--accent);
+  border:1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.rate-badge.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-line)}
+.rate-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:10.5px;color:var(--muted);border-left:1px solid var(--line);padding-left:12px}
+.rate-actions{margin-left:auto;display:flex;gap:4px}
+.rate-actions .btn{height:28px;font-size:10.5px;padding:0 9px}
+
+/* currency in form */
+.field-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cur-toggle{display:inline-flex;background:var(--paper-alt);border:1px solid var(--line);border-radius:7px;padding:2px;gap:2px}
+.cur-toggle button{
+  height:23px;padding:0 8px;border-radius:5px;font-size:10px;font-weight:700;letter-spacing:.04em;
+  color:var(--muted);transition:background .16s,color .16s,box-shadow .16s;
+}
+.cur-toggle button:hover{color:var(--ink)}
+.cur-toggle button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.conv-hint{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;
+  font-size:11px;color:var(--accent);background:var(--accent-soft-2);
+  border:1px dashed color-mix(in srgb, var(--accent) 30%, transparent);
+  padding:5px 8px;border-radius:7px;
+}
+.conv-hint strong{font-family:var(--font-mono);font-size:12px;font-weight:700}
+.conv-hint span.muted{color:var(--muted)}
+.conv-hint.warn{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn)}
+.input-affix.bob .prefix{font-size:12px;font-weight:700;letter-spacing:-.02em}
+.input-affix.bob .input{padding-left:34px}
+
 /* ============ METRICS ============ */
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-4)}
 .metric{
@@ -549,6 +591,12 @@ footer{border-top:1px solid var(--line);padding:var(--space-6) 0 var(--space-10)
   .modal-head,.form,.confirm-body{padding-inline:var(--space-4)}
   .sim-results{grid-template-columns:1fr 1fr}
   .donut{width:min(100%,240px)}
+  .rate-bar{align-items:stretch;gap:6px;padding:10px 12px;margin-top:var(--space-3)}
+  .rate-main{gap:6px}
+  .rate-main .rate-unit{display:none}
+  .rate-meta{border-left:0;padding-left:0;gap:4px 10px;font-size:10px;order:3;flex-basis:100%}
+  .rate-actions{order:4;flex-basis:100%;margin-left:0;justify-content:flex-end;gap:6px}
+  .rate-actions .btn{height:30px;font-size:11px}
 }
 @media (max-width:344px){
   .metrics{grid-template-columns:1fr}
@@ -615,6 +663,25 @@ footer{border-top:1px solid var(--line);padding:var(--space-6) 0 var(--space-10)
       <span id="antSentence">Sumarían <strong class="mono" id="antYear">$0</strong> al año si no los revisas.</span>
     </div>
   </section>
+
+  <div class="rate-bar" id="rateBar" aria-live="polite">
+    <div class="rate-main">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M14.8 9.2c0-1.1-1.2-1.7-2.8-1.7s-2.8.6-2.8 1.7 1.1 1.5 2.8 1.9 2.8.8 2.8 1.9-1.2 1.8-2.8 1.8-2.8-.7-2.8-1.8"/></svg>
+      <span class="rate-label">TCO BCB</span>
+      <strong class="mono rate-value" id="rateValue">—</strong>
+      <span class="rate-unit">Bs / $1 USD</span>
+      <span class="rate-badge" id="rateBadge">consultando</span>
+    </div>
+    <div class="rate-meta">
+      <span id="rateDate">—</span>
+      <span id="rateSync"></span>
+      <span>Todos los saldos en USD</span>
+    </div>
+    <div class="rate-actions">
+      <button class="btn" id="rateRefresh" type="button" title="Consultar el TCO oficial">Actualizar</button>
+      <button class="btn" id="rateEdit" type="button" title="Ingresar una tasa manual">Ajustar</button>
+    </div>
+  </div>
 
   <section class="metrics" aria-label="Métricas principales">
     <article class="metric metric--ink">
@@ -767,7 +834,7 @@ footer{border-top:1px solid var(--line);padding:var(--space-6) 0 var(--space-10)
   <div class="foot-inner">
     <div class="foot-note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-      <span>Sin nube, sin registro, sin cookies de terceros. Todo se guarda en el almacenamiento local de este navegador; si borras los datos del sitio, se pierden. Exporta un respaldo de vez en cuando.</span>
+      <span>Sin nube, sin registro, sin cookies de terceros. Todo se guarda en el almacenamiento local de este navegador; si borras los datos del sitio, se pierden. Exporta un respaldo de vez en cuando. La única conexión externa es la consulta del tipo de cambio del BCB, que no envía ninguno de tus datos.</span>
     </div>
     <div class="foot-brand">Zero-Cloud © <span id="year">2026</span></div>
   </div>
@@ -794,11 +861,18 @@ footer{border-top:1px solid var(--line);padding:var(--space-6) 0 var(--space-10)
 
       <div class="form-row-2">
         <div class="field" id="f-costo">
-          <label for="costo">Costo por cobro <span class="req">*</span></label>
-          <div class="input-affix">
-            <span class="prefix">$</span>
-            <input class="input" id="costo" name="costo" type="number" inputmode="decimal" step="0.01" min="0.01" placeholder="0.00">
+          <div class="field-head">
+            <label for="costo">Costo por cobro <span class="req">*</span></label>
+            <div class="cur-toggle" id="curGroup" role="group" aria-label="Moneda del monto">
+              <button type="button" data-cur="USD" aria-pressed="true">$ USD</button>
+              <button type="button" data-cur="BOB" aria-pressed="false">Bs BOB</button>
+            </div>
           </div>
+          <div class="input-affix" id="costAffix">
+            <span class="prefix" id="costPrefix">$</span>
+            <input class="input" id="costo" name="costo" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00">
+          </div>
+          <div class="conv-hint" id="convHint" hidden></div>
           <span class="err"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>Ingresa un monto mayor que cero.</span></span>
         </div>
         <div class="field" id="f-frecuencia">
@@ -847,6 +921,39 @@ footer{border-top:1px solid var(--line);padding:var(--space-6) 0 var(--space-10)
   </div>
 </div>
 
+<!-- RATE MODAL -->
+<div class="overlay" id="rateOverlay" role="dialog" aria-modal="true" aria-labelledby="rateTitle">
+  <div class="modal modal--sm">
+    <div class="modal-head">
+      <div>
+        <h2 id="rateTitle">Tipo de cambio</h2>
+        <p>Bolivianos necesarios para 1 dólar estadounidense.</p>
+      </div>
+      <button class="icon-btn" id="rateClose" type="button" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <form class="form" id="rateForm" novalidate>
+      <div class="field" id="f-rate">
+        <label for="rateInput">1 USD equivale a</label>
+        <div class="input-affix bob">
+          <span class="prefix">Bs</span>
+          <input class="input" id="rateInput" type="text" inputmode="decimal" autocomplete="off" placeholder="12.10">
+        </div>
+        <span class="err"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>Ingresa una tasa válida (mayor que 1).</span></span>
+      </div>
+      <p class="hint">La app consulta el <a href="https://www.bcb.gob.bo/bcb_tco_publico_ultima_cotizacion.php" target="_blank" rel="noopener" style="color:var(--accent)">Tipo de Cambio Oficial del Banco Central de Bolivia</a>. Es un promedio bancario: el dólar paralelo puede diferir. Con una tasa manual se deja de actualizar sola hasta que pulses «Automático».</p>
+      <div class="form-foot" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
+        <button class="btn" type="button" id="rateAuto">Automático</button>
+        <div style="display:flex;gap:8px">
+          <button class="btn" type="button" id="rateCancel">Cancelar</button>
+          <button class="btn btn-primary" type="submit">Guardar tasa</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
 <!-- CONFIRM MODAL -->
 <div class="overlay" id="confirmOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
   <div class="modal modal--sm">
@@ -880,6 +987,8 @@ footer{border-top:1px solid var(--line);padding:var(--space-6) 0 var(--space-10)
    ============================================================ */
 const STORAGE_KEY = "zeroCloud.v1";
 const THEME_KEY = "zeroCloud.theme";
+const RATE_KEY = "zeroCloud.rate";
+const RATE_MAX_AGE = 6 * 3600 * 1000;
 
 const CATS = {
   streaming: { label: "Streaming", icon: "play" },
@@ -921,6 +1030,8 @@ let editingId = null;
 let form = { frecuencia: "mensual", categoria: "", estado: "activa" };
 let storageOK = true;
 let confirmAction = null;
+let rate = { value: null, vigencia: "", source: "", fetchedAt: 0, mode: "auto" };
+let rateBusy = false;
 
 /* ============================================================
    UTILIDADES
@@ -986,6 +1097,142 @@ function toast(msg, isError){
 }
 
 /* ============================================================
+   TIPO DE CAMBIO (Bs/USD) — TCO del BCB
+   ============================================================ */
+function validRate(v){ return isFinite(v) && v >= 1 && v <= 1000; }
+function fmtRate(n){ return Number(n).toLocaleString("es-BO", { minimumFractionDigits: 2, maximumFractionDigits: 4 }); }
+function fmtBOB(n){ return Number(n).toLocaleString("es-BO", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function round4(n){ return Math.round(n * 10000) / 10000; }
+function relTime(ts){
+  if (!ts) return "";
+  const m = Math.round((Date.now() - ts) / 60000);
+  if (m < 1) return "ahora mismo";
+  if (m < 60) return "hace " + m + " min";
+  const h = Math.round(m / 60);
+  if (h < 24) return "hace " + h + " h";
+  const d = Math.round(h / 24);
+  return "hace " + d + " d";
+}
+function humanDate(iso){
+  const d = parseDate(iso);
+  if (!d) return iso || "—";
+  return d.toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" });
+}
+function loadRate(){
+  try {
+    const raw = localStorage.getItem(RATE_KEY);
+    if (!raw) return;
+    const r = JSON.parse(raw);
+    if (r && validRate(Number(r.value))) {
+      rate = { value: Number(r.value), vigencia: r.vigencia || "", source: r.source || "", fetchedAt: Number(r.fetchedAt) || 0, mode: r.mode === "manual" ? "manual" : "auto" };
+    }
+  } catch (e) {}
+}
+function saveRate(){
+  try { localStorage.setItem(RATE_KEY, JSON.stringify(rate)); } catch (e) {}
+}
+function renderRateBar(){
+  const has = rate.value !== null && validRate(rate.value);
+  $("#rateValue").textContent = has ? "Bs " + fmtRate(rate.value) : "—";
+  const badge = $("#rateBadge");
+  let text = "sin conexión", warn = true;
+  if (has) {
+    if (rate.mode === "manual") { text = "manual"; warn = true; }
+    else if (rate.source === "BCB") { text = "oficial"; warn = false; }
+    else if (rate.source) { text = "referencia"; warn = false; }
+    if (rate.mode !== "manual" && rate.fetchedAt && Date.now() - rate.fetchedAt > 48 * 3600 * 1000) { text = "guardada"; warn = true; }
+  }
+  badge.textContent = text;
+  badge.classList.toggle("warn", warn);
+  badge.title = has ? ("Fuente: " + (rate.source || "desconocida") + (rate.mode === "manual" ? " · tasa ingresada a mano" : "")) : "Aún no hay tasa disponible";
+  $("#rateDate").textContent = has ? (rate.vigencia ? "Vigencia " + humanDate(rate.vigencia) : "Sin fecha de vigencia") : "—";
+  $("#rateSync").textContent = has ? "actualizada " + relTime(rate.fetchedAt) : "ajusta la tasa";
+}
+
+function fetchRateRemote(){
+  const tries = [];
+  if (location.protocol === "http:" || location.protocol === "https:") {
+    tries.push({
+      url: "tasa.json?t=" + Date.now(),
+      parse: j => (j && validRate(Number(j.usd_bob)) ? { value: Number(j.usd_bob), vigencia: j.vigencia || "", source: "BCB" } : null)
+    });
+  }
+  tries.push({
+    url: "https://tcbolivia.com/api/promedio",
+    parse: j => (j && validRate(Number(j.promedio)) ? { value: Number(j.promedio), vigencia: j.fecha_publicacion || "", source: "BCB (TC Bolivia)" } : null)
+  });
+  return (async () => {
+    for (const t of tries) {
+      try {
+        const ctl = new AbortController();
+        const to = setTimeout(() => ctl.abort(), 6000);
+        const r = await fetch(t.url, { signal: ctl.signal, cache: "no-store" });
+        clearTimeout(to);
+        if (!r.ok) continue;
+        const j = await r.json();
+        const parsed = t.parse(j);
+        if (parsed) return parsed;
+      } catch (e) {}
+    }
+    return null;
+  })();
+}
+
+async function refreshRate(opts){
+  opts = opts || {};
+  if (rateBusy) return;
+  rateBusy = true;
+  const btn = $("#rateRefresh");
+  const old = btn.textContent;
+  btn.textContent = "Consultando…";
+  btn.disabled = true;
+  const res = await fetchRateRemote();
+  rateBusy = false;
+  btn.textContent = old;
+  btn.disabled = false;
+  if (res) {
+    rate.value = res.value; rate.vigencia = res.vigencia; rate.source = res.source;
+    rate.fetchedAt = Date.now(); rate.mode = "auto";
+    saveRate();
+    renderRateBar();
+    updateConvHint();
+    if (!opts.silent) toast("TCO actualizado: Bs " + fmtRate(rate.value) + " por dólar.");
+  } else {
+    renderRateBar();
+    if (!opts.silent) toast("No se pudo consultar el BCB. Revisa tu conexión o ajusta la tasa a mano.", true);
+  }
+}
+
+function setCurrency(cur){
+  form.moneda = cur;
+  $$("#curGroup button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cur === cur)));
+  $("#costPrefix").textContent = cur === "BOB" ? "Bs" : "$";
+  $("#costAffix").classList.toggle("bob", cur === "BOB");
+  updateConvHint();
+}
+
+function updateConvHint(){
+  const hint = $("#convHint");
+  if (!hint) return;
+  if (!form || form.moneda !== "BOB") { hint.hidden = true; return; }
+  hint.hidden = false;
+  const raw = ($("#costo").value || "").trim();
+  const n = Number(raw.replace(",", "."));
+  if (rate.value === null || !validRate(rate.value)) {
+    hint.className = "conv-hint warn";
+    hint.innerHTML = 'Sin tasa Bs/USD disponible. <button type="button" class="link-btn" data-rate-open>Ajustar tasa</button>';
+    return;
+  }
+  if (!raw || !isFinite(n) || n <= 0) {
+    hint.className = "conv-hint";
+    hint.innerHTML = '<span class="muted">Escribe el monto en bolivianos y verás su equivalente en dólares.</span>';
+    return;
+  }
+  hint.className = "conv-hint";
+  hint.innerHTML = "≈ <strong>" + money(n / rate.value) + "</strong> USD <span class=\"muted\">· TCO " + fmtRate(rate.value) + "</span>";
+}
+
+/* ============================================================
    PERSISTENCIA (localStorage con respaldo en memoria)
    ============================================================ */
 function load(){
@@ -1002,7 +1249,7 @@ function load(){
 }
 function save(){
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ app: "zero-cloud", version: 1, updatedAt: new Date().toISOString(), items: items }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ app: "zero-cloud", version: 2, updatedAt: new Date().toISOString(), rate: { value: rate.value, vigencia: rate.vigencia, source: rate.source, fetchedAt: rate.fetchedAt, mode: rate.mode }, items: items }));
   } catch (e) {
     if (storageOK) {
       storageOK = false;
@@ -1016,12 +1263,25 @@ function sanitizeList(arr){
   arr.forEach((raw, i) => {
     if (!raw || typeof raw !== "object") { invalid.push("Registro " + (i + 1) + ": no es un objeto válido."); return; }
     const nombre = typeof raw.nombre === "string" ? raw.nombre.trim().slice(0, 60) : "";
-    const costo = Number(raw.costo);
     const frecuencia = FREQS[raw.frecuencia] ? raw.frecuencia : null;
     const categoria = CATS[raw.categoria] ? raw.categoria : null;
     const estado = raw.estado === "pausada" ? "pausada" : (raw.estado === "activa" ? "activa" : null);
     const fecha = parseDate(raw.proximoCobro);
     const errs = [];
+
+    const moneda = raw.moneda === "BOB" ? "BOB" : "USD";
+    let costo = Number(raw.costo);
+    let montoOriginal = Number(raw.montoOriginal);
+    let tasa = Number(raw.tasa);
+    if (moneda === "BOB") {
+      if (!(montoOriginal > 0)) errs.push("monto en bolivianos inválido");
+      if (!(tasa > 0) || !isFinite(tasa)) errs.push("falta la tasa Bs/USD");
+      if (montoOriginal > 0 && tasa > 0) costo = montoOriginal / tasa;
+    } else {
+      montoOriginal = costo;
+      tasa = 1;
+    }
+
     if (!nombre) errs.push("falta el nombre");
     if (!(costo > 0) || !isFinite(costo)) errs.push("costo inválido");
     if (!frecuencia) errs.push("frecuencia inválida");
@@ -1034,7 +1294,9 @@ function sanitizeList(arr){
     }
     valid.push({
       id: typeof raw.id === "string" && raw.id ? raw.id : uid(),
-      nombre: nombre, costo: round2(costo), frecuencia: frecuencia, categoria: categoria,
+      nombre: nombre, costo: round2(costo), moneda: moneda,
+      montoOriginal: round2(montoOriginal), tasa: moneda === "BOB" ? round4(tasa) : 1,
+      frecuencia: frecuencia, categoria: categoria,
       proximoCobro: raw.proximoCobro, estado: estado,
       createdAt: typeof raw.createdAt === "string" ? raw.createdAt : new Date().toISOString()
     });
@@ -1120,10 +1382,12 @@ function visibleItems(){
 }
 
 function billingNote(it){
-  const f = FREQS[it.frecuencia];
-  if (it.frecuencia === "mensual") return money(it.costo) + " al mes";
-  if (it.frecuencia === "anual") return money(it.costo) + " al año";
-  return money(it.costo) + " por semana";
+  const base = it.moneda === "BOB"
+    ? "Bs " + fmtBOB(it.montoOriginal) + " · TCO " + fmtRate(it.tasa)
+    : money(it.costo);
+  if (it.frecuencia === "mensual") return base + " al mes";
+  if (it.frecuencia === "anual") return base + " al año";
+  return base + " por semana";
 }
 
 function renderList(){
@@ -1160,6 +1424,7 @@ function renderList(){
         '</div>' +
         '<div class="sub-meta">' +
           '<span class="chip"><span class="swatch"></span>' + esc(cat.label) + '</span>' +
+          (it.moneda === "BOB" ? '<span class="chip" title="Monto ingresado en bolivianos">Entrada en Bs</span>' : "") +
           '<span class="due ' + due.cls + '">' + (due.cls ? svg(ICONS.warn) + "" : svg(ICONS.clock)) + due.text + '</span>' +
           (paused ? "" : '<span style="color:var(--muted)">' + fmtDate(it.proximoCobro) + '</span>') +
         '</div>' +
@@ -1327,6 +1592,7 @@ function updateSimTotals(){
    RENDER GLOBAL
    ============================================================ */
 function renderAll(){
+  renderRateBar();
   renderMetrics();
   renderList();
   renderChart();
@@ -1348,13 +1614,15 @@ function openForm(item){
   form = {
     frecuencia: item ? item.frecuencia : "mensual",
     categoria: item ? item.categoria : "",
-    estado: item ? item.estado : "activa"
+    estado: item ? item.estado : "activa",
+    moneda: item ? (item.moneda === "BOB" ? "BOB" : "USD") : "USD"
   };
   $("#formTitle").textContent = item ? "Editar suscripción" : "Nueva suscripción";
   $("#formSub").textContent = item ? "Los cambios se guardan al confirmar." : "Registra el servicio y su frecuencia de cobro.";
   $("#formSave").innerHTML = svg(ICONS.check, "", 'stroke-width="2.4"') + (item ? "Guardar cambios" : "Guardar");
   $("#nombre").value = item ? item.nombre : "";
-  $("#costo").value = item ? String(item.costo) : "";
+  $("#costo").value = item ? String(item.moneda === "BOB" ? item.montoOriginal : item.costo) : "";
+  setCurrency(form.moneda);
   $("#proximoCobro").value = item ? item.proximoCobro : defaultDate(7);
   $$("#freqGroup .opt").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.freq === form.frecuencia)));
   $$("#catGroup .opt").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cat === form.categoria)));
@@ -1383,19 +1651,34 @@ function submitForm(e){
   clearErrors();
   const nombre = $("#nombre").value.trim();
   const costoRaw = $("#costo").value.trim();
-  const costo = Number(costoRaw.replace(",", "."));
+  const monto = Number(costoRaw.replace(",", "."));
   const fecha = $("#proximoCobro").value;
+  const moneda = form.moneda === "BOB" ? "BOB" : "USD";
+  const costoErr = $("#f-costo .err span");
+  if (costoErr) costoErr.textContent = "Ingresa un monto mayor que cero.";
 
-  let bad = false;
+  let bad = false, onlyRate = false;
   if (!nombre) { setError("nombre"); bad = true; }
-  if (!costoRaw || !isFinite(costo) || costo <= 0) { setError("costo"); bad = true; }
+  if (!costoRaw || !isFinite(monto) || monto <= 0) { setError("costo"); bad = true; }
+  else if (moneda === "BOB" && !validRate(rate.value)) {
+    setError("costo");
+    if (costoErr) costoErr.textContent = "Falta la tasa Bs/USD para hacer la conversión.";
+    toast("Falta la tasa Bs/USD. Ajusta el tipo de cambio para guardar montos en bolivianos.", true);
+    bad = true; onlyRate = true;
+  }
   if (!form.categoria) { setError("categoria"); bad = true; }
   if (!parseDate(fecha)) { setError("fecha"); bad = true; }
-  if (bad) { toast("Revisa los campos marcados en rojo.", true); return; }
+  if (bad) { if (!onlyRate) toast("Revisa los campos marcados en rojo.", true); return; }
+
+  const costoUSD = moneda === "BOB" ? monto / rate.value : monto;
+  if (!(costoUSD > 0)) { setError("costo"); toast("El monto equivale a menos de un centavo de dólar.", true); return; }
 
   const data = {
     nombre: nombre.slice(0, 60),
-    costo: round2(costo),
+    costo: round2(costoUSD),
+    moneda: moneda,
+    montoOriginal: round2(monto),
+    tasa: moneda === "BOB" ? round4(rate.value) : 1,
     frecuencia: form.frecuencia,
     categoria: form.categoria,
     proximoCobro: fecha,
@@ -1404,10 +1687,14 @@ function submitForm(e){
   if (editingId) {
     const idx = items.findIndex(i => i.id === editingId);
     if (idx > -1) items[idx] = Object.assign({}, items[idx], data);
-    toast("Cambios guardados en «" + data.nombre + "».");
+    toast(moneda === "BOB"
+      ? "Cambios guardados: Bs " + fmtBOB(monto) + " ≈ " + money(data.costo) + " por cobro."
+      : "Cambios guardados en «" + data.nombre + "».");
   } else {
     items.unshift(Object.assign({ id: uid(), createdAt: new Date().toISOString() }, data));
-    toast("«" + data.nombre + "» añadida a tu lista.");
+    toast(moneda === "BOB"
+      ? "«" + data.nombre + "» añadida: Bs " + fmtBOB(monto) + " ≈ " + money(data.costo) + "."
+      : "«" + data.nombre + "» añadida a tu lista.");
   }
   save();
   closeOverlay("#formOverlay");
@@ -1498,7 +1785,7 @@ function demoItems(){
     { id: uid(), nombre: "Gimnasio Smart Fit", costo: 29.90, frecuencia: "mensual", categoria: "salud", proximoCobro: d(2), estado: "activa", createdAt: new Date().toISOString() },
     { id: uid(), nombre: "Spotify Duo", costo: 11.99, frecuencia: "mensual", categoria: "streaming", proximoCobro: d(14), estado: "pausada", createdAt: new Date().toISOString() },
     { id: uid(), nombre: "Café de especialidad", costo: 2.20, frecuencia: "semanal", categoria: "otros", proximoCobro: d(1), estado: "activa", createdAt: new Date().toISOString() }
-  ];
+  ].map(x => Object.assign(x, { moneda: "USD", montoOriginal: x.costo, tasa: 1 }));
 }
 function loadDemo(){
   const apply = () => {
@@ -1525,7 +1812,11 @@ function loadDemo(){
 
 function exportJSON(){
   if (!items.length) { toast("No hay datos para exportar todavía.", true); return; }
-  const payload = { app: "zero-cloud", version: 1, exportedAt: new Date().toISOString(), items: items };
+  const payload = {
+    app: "zero-cloud", version: 2, exportedAt: new Date().toISOString(),
+    tipoCambio: { usdBob: rate.value, modo: rate.mode, fuente: rate.source, vigencia: rate.vigencia },
+    items: items
+  };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -1579,11 +1870,52 @@ function handleFile(file){
 /* ============================================================
    EVENTOS
    ============================================================ */
+function openRateModal(){
+  $("#rateInput").value = validRate(rate.value) ? String(rate.value) : "";
+  $("#f-rate").classList.remove("invalid");
+  openOverlay("#rateOverlay");
+  setTimeout(() => $("#rateInput").focus(), 220);
+}
+function saveManualRate(e){
+  e.preventDefault();
+  const v = Number(($("#rateInput").value || "").replace(",", "."));
+  if (!validRate(v)) { $("#f-rate").classList.add("invalid"); return; }
+  rate = { value: v, vigencia: "", source: "Tasa manual", fetchedAt: Date.now(), mode: "manual" };
+  saveRate();
+  closeOverlay("#rateOverlay");
+  renderRateBar();
+  updateConvHint();
+  toast("Tasa manual guardada: Bs " + fmtRate(v) + " por dólar.");
+}
+
 function initEvents(){
   $("#addBtn").addEventListener("click", () => openForm(null));
   $("#themeBtn").addEventListener("click", () => {
     const cur = document.documentElement.getAttribute("data-theme");
     setTheme(cur === "dark" ? "light" : "dark", true);
+  });
+  $("#curGroup").addEventListener("click", e => {
+    const b = e.target.closest("[data-cur]");
+    if (b) setCurrency(b.dataset.cur);
+  });
+  $("#costo").addEventListener("input", updateConvHint);
+  $("#convHint").addEventListener("click", e => {
+    if (e.target.closest("[data-rate-open]")) openRateModal();
+  });
+  $("#rateRefresh").addEventListener("click", () => refreshRate({ silent: false }));
+  $("#rateEdit").addEventListener("click", openRateModal);
+  $("#rateForm").addEventListener("submit", saveManualRate);
+  $("#rateClose").addEventListener("click", () => closeOverlay("#rateOverlay"));
+  $("#rateCancel").addEventListener("click", () => closeOverlay("#rateOverlay"));
+  $("#rateOverlay").addEventListener("click", e => { if (e.target === $("#rateOverlay")) closeOverlay("#rateOverlay"); });
+  $("#rateInput").addEventListener("input", () => $("#f-rate").classList.remove("invalid"));
+  $("#rateAuto").addEventListener("click", () => {
+    rate.mode = "auto";
+    saveRate();
+    closeOverlay("#rateOverlay");
+    renderRateBar();
+    updateConvHint();
+    refreshRate({ silent: false });
   });
   $("#demoBtn").addEventListener("click", loadDemo);
   $("#exportBtn").addEventListener("click", exportJSON);
@@ -1681,7 +2013,8 @@ function initEvents(){
   // Teclado
   document.addEventListener("keydown", e => {
     if (e.key === "Escape") {
-      if ($("#confirmOverlay").classList.contains("open")) closeOverlay("#confirmOverlay");
+      if ($("#rateOverlay").classList.contains("open")) closeOverlay("#rateOverlay");
+      else if ($("#confirmOverlay").classList.contains("open")) closeOverlay("#confirmOverlay");
       else if ($("#formOverlay").classList.contains("open")) closeOverlay("#formOverlay");
     }
     if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && $("#formOverlay").classList.contains("open")) {
@@ -1699,9 +2032,13 @@ function init(){
   $("#catFilter").insertAdjacentHTML("beforeend", CAT_KEYS.map(k => '<option value="' + k + '">' + esc(CATS[k].label) + '</option>').join(""));
   $("#year").textContent = new Date().getFullYear();
   items = load();
+  loadRate();
   if (!storageOK) toast("El almacenamiento local no está disponible en este contexto; los datos no se conservarán al cerrar.", true);
   initEvents();
   renderAll();
+  if (rate.mode !== "manual" && (!validRate(rate.value) || Date.now() - rate.fetchedAt > RATE_MAX_AGE)) {
+    refreshRate({ silent: true });
+  }
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
 else init();
