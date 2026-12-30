@@ -1,8 +1,8 @@
 {
-  "usd_bob": 11.69,
-  "vigencia": "2026-12-29",
-  "vigencia_texto": "MARTES 29 DE DICIEMBRE DE 2026",
+  "usd_bob": 11.8,
+  "vigencia": "2026-12-30",
+  "vigencia_texto": "MIÉRCOLES 30 DE DICIEMBRE DE 2026",
   "fuente": "Banco Central de Bolivia",
   "url": "https://www.bcb.gob.bo/bcb_tco_publico_ultima_cotizacion.php",
-  "fetched_at": "2026-12-29T23:45:16Z"
+  "fetched_at": "2026-12-30T06:45:10Z"
 }
