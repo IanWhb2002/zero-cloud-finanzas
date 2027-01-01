@@ -1,8 +1,8 @@
 {
-  "usd_bob": 11.86,
-  "vigencia": "2026-12-31",
-  "vigencia_texto": "JUEVES 31 DE DICIEMBRE DE 2026",
+  "usd_bob": 11.9,
+  "vigencia": "2027-01-01",
+  "vigencia_texto": "DEL VIERNES 1 DE ENERO DE 2027 AL LUNES 4 DE ENERO DE 2027",
   "fuente": "Banco Central de Bolivia",
   "url": "https://www.bcb.gob.bo/bcb_tco_publico_ultima_cotizacion.php",
-  "fetched_at": "2026-12-31T23:41:51Z"
+  "fetched_at": "2027-01-01T07:10:04Z"
 }
